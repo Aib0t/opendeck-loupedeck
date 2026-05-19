@@ -1,0 +1,19 @@
+{
+  "Name": "Loupedeck OpenDeck Plugin",
+  "Description": "Device support plugin for Loupedeck",
+  "Author": "Aibot",
+  "Version": "0.1.0",
+  "PluginUUID": "com.aibot.plugins.opendeck-loupedeck",
+  "CodePathLin": "opendeck-loupedeck-linux",
+  "CodePathMac": "opendeck-loupedeck-mac",
+  "CodePathWin": "opendeck-loupedeck-win.exe",
+  "Icon": "assets/icon",
+  "Category": "Hardware",
+  "OS": [
+    { "Platform": "linux" },
+    { "Platform": "mac", "MinimumVersion": "11.3" },
+    { "Platform": "windows", "MinimumVersion": "10" }
+  ],
+  "Actions": [],
+  "DeviceNamespace": "ld"
+}

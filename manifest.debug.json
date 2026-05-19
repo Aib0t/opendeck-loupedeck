@@ -1,0 +1,15 @@
+{
+  "Name": "Loupedeck OpenDeck Plugin Debug",
+  "Description": "Debug build of the Loupedeck device support plugin",
+  "Author": "Aibot",
+  "Version": "0.1.0",
+  "PluginUUID": "com.aibot.plugins.opendeck-loupedeck-debug",
+  "CodePathLin": "opendeck-loupedeck-linux",
+  "Icon": "assets/icon",
+  "Category": "Hardware",
+  "OS": [
+    { "Platform": "linux" }
+  ],
+  "Actions": [],
+  "DeviceNamespace": "ld"
+}

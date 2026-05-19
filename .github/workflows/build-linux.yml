@@ -1,0 +1,58 @@
+name: Build Release Plugin
+
+on:
+  push:
+    tags:
+      - "*.*.*"
+
+permissions:
+  contents: read
+
+jobs:
+  build-release:
+    name: Build release artifact
+    runs-on: ubuntu-latest
+
+    env:
+      LINUX_TARGET: x86_64-unknown-linux-gnu
+      WIN_TARGET: x86_64-pc-windows-gnu
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify release tag matches manifest version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          manifest_version="$(jq -r '.Version' manifest.json)"
+
+          if [ "$RELEASE_TAG" != "$manifest_version" ]; then
+            echo "::error::Release tag '$RELEASE_TAG' does not match manifest.json Version '$manifest_version'"
+            exit 1
+          fi
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ env.LINUX_TARGET }},${{ env.WIN_TARGET }}
+
+      - name: Install build dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libudev-dev mingw-w64 pkg-config zip
+
+      - name: Build release plugin
+        run: |
+          set -euo pipefail
+          ./build-release.sh
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: opendeck-loupedeck-plugin-${{ github.ref_name }}
+          path: build/opendeck-loupedeck.plugin.zip
+          if-no-files-found: error

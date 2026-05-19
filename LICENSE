@@ -1,0 +1,40 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+Copyright (C) 2026 Aibot
+Derived from: opendeck-akp03 and opendeck-akp153 plugins
+  Copyright (C) 2024 Andrey Viktorov
+  Licensed under GPL-3.0 (https://www.gnu.org/licenses/gpl-3.0.html)
+
+Everyone is permitted to copy and distribute verbatim copies
+of this license document, but changing it is not allowed.
+
+                            Preamble
+
+The GNU General Public License is a free, copyleft license for
+software and other kinds of works.
+
+...
+
+                        TERMS AND CONDITIONS
+
+0. Definitions.
+
+"This License" refers to version 3 of the GNU General Public License.
+
+...
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+---
+
+ADDITIONAL ATTRIBUTION:
+
+This plugin was derived from the open-source opendeck-akp03 and
+opendeck-akp153 plugins by Andrey Viktorov, licensed under
+GNU General Public License v3.0.
+
+Original repositories:
+- https://github.com/lynx-ai/opendeck-akp03
+- https://github.com/lynx-ai/opendeck-akp153

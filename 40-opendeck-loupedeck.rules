@@ -1,0 +1,8 @@
+# Optional Linux udev rule for Loupedeck Live serial access.
+#
+# Install:
+#   sudo cp 40-opendeck-loupedeck.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger
+
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2ec2", ATTRS{idProduct}=="0004", MODE="0660", GROUP="dialout", TAG+="uaccess"
